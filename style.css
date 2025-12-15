@@ -1,0 +1,278 @@
+/* تنسيقات أساسية للكل */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif; /* يفضل استخدام خطوط عربية جميلة */
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    /* لتطبيق الاتجاه من اليمين لليسار */
+    direction: rtl;
+    text-align: right;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff; /* لون أزرق للروابط */
+}
+
+/* ======================== شريط التنقل (NavBar) ======================== */
+#navbar {
+    background: #fff;
+    color: #333;
+    border-bottom: 3px solid #007bff;
+    position: sticky; /* لجعل شريط التنقل ثابتًا عند التمرير */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-grow: 1;
+}
+
+.nav-links li {
+    padding: 0 15px;
+}
+
+.nav-links a {
+    color: #333;
+    font-weight: bold;
+    padding: 10px 0;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #0056b3;
+}
+
+/* وضع الشعار في المنتصف */
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 0;
+}
+
+.logo img {
+    height: 70px; /* يمكن تعديل ارتفاع الشعار */
+    width: auto;
+}
+
+/* توزيع الروابط */
+.right-links {
+    justify-content: flex-start;
+}
+
+.left-links {
+    justify-content: flex-end;
+}
+
+/* ======================== القسم الرئيسي (Hero) ======================== */
+.hero {
+    background: url('img/bg.jpg') no-repeat center center/cover; /* يمكنك وضع صورة خلفية هنا */
+    color: white;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    /* تظليل لزيادة وضوح النص */
+    z-index: 1;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* طبقة سوداء شفافة */
+    z-index: -1;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #007bff;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+/* ======================== قسم المنتجات ======================== */
+.products {
+    padding: 60px 0;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 2.5em;
+    color: #007bff;
+    margin-bottom: 40px;
+}
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.product-item {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px; /* عرض كل مربع منتج */
+    transition: transform 0.3s;
+    text-align: center;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+}
+
+.image-placeholder {
+    height: 200px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* لضمان تغطية الصورة للمربع دون تشوه */
+}
+
+.product-item h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* ======================== قسم تواصل معنا ======================== */
+.contact {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.contact-item {
+    flex-basis: 200px; /* عرض تقريبي لكل عنصر */
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.contact-item h3 {
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+.contact-item a {
+    display: block;
+    color: #555;
+    font-size: 1.1em;
+}
+
+/* ======================== تذييل الصفحة (Footer) ======================== */
+footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+/* ======================== استجابة الشاشة (Media Queries) ======================== */
+/* لجعل التصميم مناسبًا للأجهزة الصغيرة (مثل الهواتف) */
+@media (max-width: 768px) {
+    #navbar .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links {
+        margin: 10px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo {
+        order: -1; /* لجعل الشعار في الأعلى عند الشاشات الصغيرة */
+        margin-bottom: 10px;
+    }
+
+    .hero h1 {
+        font-size: 2em;
+    }
+
+    .hero p {
+        font-size: 1em;
+    }
+
+    .product-grid {
+        gap: 20px;
+    }
+
+    .product-item {
+        width: 100%;
+    }
+
+    .contact-info {
+        gap: 20px;
+    }
+}
